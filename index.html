@@ -37,8 +37,8 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92
 .logo svg{width:20px;height:20px;fill:currentColor;margin-right:5px;flex:none}
 @media (display-mode: standalone){.hd{padding-top:10px}header{padding-top:max(env(safe-area-inset-top),20px)}}
 .me{margin-left:auto;height:36px;padding:0 14px;border-radius:99px;border:0;background:var(--gray);color:var(--sub);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
-nav.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:8px 20px 12px;border-bottom:1px solid var(--gray2)}
-nav.tabs button{height:50px;border-radius:14px;border:1.5px solid var(--gray2);background:var(--gray);font:inherit;font-size:17px;font-weight:800;color:var(--sub);cursor:pointer;transition:transform .12s}
+nav.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:8px 20px 12px;border-bottom:1px solid var(--gray2)}
+nav.tabs button{height:50px;padding:0 2px;border-radius:14px;border:1.5px solid var(--gray2);background:var(--gray);font:inherit;font-size:15px;letter-spacing:-.04em;white-space:nowrap;font-weight:800;color:var(--sub);cursor:pointer;transition:transform .12s}
 nav.tabs button:active{transform:scale(.96)}
 nav.tabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--on);box-shadow:0 0 16px rgba(95,208,104,.3)}
 #note{font-size:12px;color:var(--mute);padding:6px 20px 0;min-height:0}
@@ -313,12 +313,32 @@ body.has-cta{padding-bottom:130px}
 .chooser .mlist .mb{min-height:58px}
 .torec{width:100%;margin-top:10px}
 /* 오늘 기록 (리포트) */
-.tdb{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px;border-radius:16px;border:1.5px solid var(--gray2);background:var(--gray);padding:0 16px;margin:4px 0 12px;text-align:left}
+.tdb{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:66px;border-radius:16px;border:1.5px solid var(--gray2);background:var(--gray);padding:10px 16px;margin:0 0 10px;text-align:left;transition:transform .12s}
+.tdb:active{transform:scale(.98)}
+.tdb small{color:var(--mute);font-size:13px}
+.tdb .v:empty::before{content:''}
+.tdb .v::after{content:' ▾';color:var(--mute);font-size:13px}
+.tdb[aria-expanded=true] .v::after{content:' ▴'}
 .tdb b{font-size:17px;font-weight:800}
 .tdb span.v{color:var(--blueink);font-weight:800;white-space:nowrap}
 .tdb[aria-expanded=true]{border-color:var(--blue)}
-.tdp{margin:-4px 0 14px}
+.tdp{margin:-2px 0 16px;padding:4px 2px 0}
 .tdp[hidden]{display:none}
+/* 출석 사진 관리 */
+.agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.agrid .it{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--gray)}
+.agrid img{width:100%;height:100%;object-fit:cover;display:block}
+.agrid .it.today{box-shadow:inset 0 0 0 3px var(--blue)}
+.agrid .it em{position:absolute;left:6px;bottom:6px;font-style:normal;font-size:11px;font-weight:700;background:var(--blue);color:var(--on);border-radius:6px;padding:1px 6px}
+.agrid .rm{position:absolute;right:4px;top:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(10,10,18,.7);color:#fff;font-size:16px;line-height:30px;padding:0}
+.agrid .rm.arm{background:var(--red)}
+.aload{min-height:28px;margin-top:8px;font-size:14px;color:var(--sub)}
+.abox .lvl[hidden]{display:none}
+.aheart{line-height:1;margin:14px 0 -4px;animation:beat 1s ease infinite;filter:drop-shadow(0 0 18px rgba(255,92,120,.55))}
+.abox:not(.txt) .aheart{display:none}
+#attov.big .abox p{color:#fff}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.abox .lvl{display:inline-block;margin-top:10px;font-size:14px;font-weight:800;color:var(--on);background:var(--blue);border-radius:99px;padding:5px 14px}
 /* 오운완 갤러리 */
 .owh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .galb{flex:none;display:flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:12px;border:1.5px solid var(--blue);background:var(--bluesoft);color:var(--blueink);font-weight:700;font-size:14px}
@@ -337,6 +357,15 @@ body.has-cta{padding-bottom:130px}
 .post .meta{padding:10px 16px 0;font-size:14px;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px 12px}
 .post .meta b{color:var(--ink)}
 .fmore{text-align:center;color:var(--mute);font-size:14px;padding:16px}
+.tpb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tpb button{min-height:76px;border-radius:16px;border:1.5px solid var(--gray2);background:var(--gray);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform .12s}
+.tpb button:active{transform:scale(.96)}
+.tpb span{font-size:13px;color:var(--mute);font-weight:600}
+.tpb b{font-family:var(--disp);font-weight:800;font-synthesis:none;font-size:22px;color:var(--blueink)}
+.tpb button[aria-expanded=true]{border-color:var(--blue);background:var(--bluesoft)}
+.tpn{border:1px solid var(--gray2);border-radius:16px;padding:4px 14px 14px;margin-top:10px}
+.tpn[hidden]{display:none}
+.tpn .sl small{display:block;font-size:12px;color:var(--mute)}
 /* 오운완 */
 .owst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .owst div{background:var(--gray);border-radius:14px;padding:12px}
@@ -424,7 +453,7 @@ body.has-cta{padding-bottom:130px}
 <header>
   <div class="wrap">
     <div class="hd"><div class="logo" aria-label="짐로그"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="10.6" width="10" height="2.8" rx="1.2"/><rect x="4" y="6.5" width="3.4" height="11" rx="1.2"/><rect x="16.6" y="6.5" width="3.4" height="11" rx="1.2"/><rect x="1.6" y="8.6" width="2.6" height="6.8" rx="1"/><rect x="19.8" y="8.6" width="2.6" height="6.8" rx="1"/></svg>짐로그</div><button class="me" id="me" type="button">이름 설정</button></div>
-    <nav class="tabs" id="tabs"><button type="button" data-tab="rec" aria-pressed="true">홈</button><button type="button" data-tab="ow" aria-pressed="false">오운완</button><button type="button" data-tab="rep" aria-pressed="false">리포트</button><button type="button" data-tab="ib" aria-pressed="false">인바디</button></nav>
+    <nav class="tabs" id="tabs"><button type="button" data-tab="rec" aria-pressed="true">홈</button><button type="button" data-tab="tm" aria-pressed="false">운동하기</button><button type="button" data-tab="ow" aria-pressed="false">오운완</button><button type="button" data-tab="rep" aria-pressed="false">리포트</button><button type="button" data-tab="ib" aria-pressed="false">인바디</button></nav>
     <button type="button" class="mini" id="mini" hidden></button>
     <div id="note">불러오는 중…</div>
   </div>
@@ -437,7 +466,7 @@ body.has-cta{padding-bottom:130px}
     <label class="date"><span id="dl">오늘</span><span class="pill" id="dp">오늘</span><span class="ch">날짜 변경 ›</span><input type="date" id="d" aria-label="운동 날짜"></label>
     <div class="timer" id="timer"><div class="tl"><span>운동 시간</span><b class="num" id="tclock">00:00</b><small id="tsub">운동 시작을 누르거나, 첫 기록을 저장하면 자동으로 시작돼요</small></div><div class="tb" id="tbtn"></div></div>
     <button class="att" id="att" type="button"><b id="attb">출석체크</b><small id="atts">헬스장에 도착하면 눌러 주세요</small></button>
-    <div class="attx"><button type="button" id="attimg">출석 화면 사진 바꾸기</button><input id="attf" type="file" accept="image/*" hidden></div>
+    <div class="attx"><button type="button" id="attimg">출석 사진 관리</button><input id="attf" type="file" accept="image/*" multiple hidden></div>
     <button type="button" class="gogo" id="gogo"><span><b>운동하러 가기</b><small id="gogos">타이머를 켜고 운동을 시작해요</small></span><i aria-hidden="true">›</i></button>
     <div id="askname" hidden>
       <div class="ask"><input id="nm0" placeholder="이름을 입력하세요 (기록에 같이 남아요)" maxlength="20" autocomplete="name"><button class="primary" id="nm0b" type="button" style="width:auto;padding:0 18px;height:52px;font-size:16px">저장</button></div>
@@ -505,7 +534,7 @@ body.has-cta{padding-bottom:130px}
 <!-- 인터벌 타이머 -->
 <div class="page" id="p-tm" hidden>
   <section class="sec">
-    <div class="tmtop"><button type="button" class="back" id="tmback">‹ 홈으로</button><h2 style="margin:0">운동 타이머</h2><span style="width:72px"></span></div>
+    <div class="tmtop"><h2 style="margin:0">운동하기</h2><button type="button" class="back" id="tmback">‹ 홈으로</button></div>
     <div class="nowx"><div class="t"><span>지금 하는 운동</span><b id="nowb">운동을 골라 주세요</b><small id="nows"></small></div><button type="button" id="nowc" aria-expanded="false">운동 변경</button></div>
     <div class="chooser" id="chooser" hidden><div class="parts" id="cparts"></div><div class="mlist" id="cmlist"></div></div>
     <div class="ring" id="ring">
@@ -519,12 +548,14 @@ body.has-cta{padding-bottom:130px}
   </section>
   <section class="sec" id="iset">
     <h2>타이머 설정<small>예: 1분 운동 → 1분 휴식을 5세트, 멈추지 않고 자동으로 이어서</small></h2>
-    <div class="setr"><div class="sl"><b>운동 시간</b><span class="num" id="wv"></span></div><div class="stp"><button type="button" data-adj="work:-15" aria-label="운동 시간 15초 줄이기">−</button><button type="button" data-adj="work:15" aria-label="운동 시간 15초 늘리기">+</button></div></div>
-    <div class="chips" id="wpre"></div>
-    <div class="setr"><div class="sl"><b>쉬는 시간</b><span class="num" id="rv"></span></div><div class="stp"><button type="button" data-adj="rest:-5" aria-label="쉬는 시간 5초 줄이기">−</button><button type="button" data-adj="rest:5" aria-label="쉬는 시간 5초 늘리기">+</button></div></div>
-    <div class="chips" id="rpre"></div>
-    <div class="setr"><div class="sl"><b>세트 수</b><span class="num" id="nv"></span></div><div class="stp"><button type="button" data-adj="rounds:-1" aria-label="세트 줄이기">−</button><button type="button" data-adj="rounds:1" aria-label="세트 늘리기">+</button></div></div>
-    <div class="chips" id="npre"></div>
+    <div class="tpb">
+      <button type="button" data-tp="work" aria-expanded="false"><span>운동 시간</span><b class="num" id="wv"></b></button>
+      <button type="button" data-tp="rest" aria-expanded="false"><span>쉬는 시간</span><b class="num" id="rv"></b></button>
+      <button type="button" data-tp="n" aria-expanded="false"><span>세트 수</span><b class="num" id="nv"></b></button>
+    </div>
+    <div class="tpn" id="tp-work" hidden><div class="setr"><div class="sl"><b>운동 시간</b><small>− + 는 15초씩</small></div><div class="stp"><button type="button" data-adj="work:-15" aria-label="운동 시간 15초 줄이기">−</button><button type="button" data-adj="work:15" aria-label="운동 시간 15초 늘리기">+</button></div></div><div class="chips" id="wpre"></div></div>
+    <div class="tpn" id="tp-rest" hidden><div class="setr"><div class="sl"><b>쉬는 시간</b><small>− + 는 5초씩</small></div><div class="stp"><button type="button" data-adj="rest:-5" aria-label="쉬는 시간 5초 줄이기">−</button><button type="button" data-adj="rest:5" aria-label="쉬는 시간 5초 늘리기">+</button></div></div><div class="chips" id="rpre"></div></div>
+    <div class="tpn" id="tp-n" hidden><div class="setr"><div class="sl"><b>세트 수</b><small>− + 는 1세트씩</small></div><div class="stp"><button type="button" data-adj="rounds:-1" aria-label="세트 줄이기">−</button><button type="button" data-adj="rounds:1" aria-label="세트 늘리기">+</button></div></div><div class="chips" id="npre"></div></div>
     <p class="foot" style="margin-top:16px">시작을 한 번 누르면 설정한 세트가 끝날 때까지 운동과 휴식이 자동으로 번갈아 이어져요. 마지막 세트 운동이 끝나면 바로 완료돼요. 타이머가 도는 동안은 화면이 꺼지지 않게 해 두었어요. 쉬는 시간이 10초 이하로 남으면 숫자가 빨간색으로 바뀌어요. 단계가 바뀔 때와 마지막 3초에 소리가 나요(무음 모드에서는 안 나요). 타이머를 시작하면 오늘 운동 시간 기록도 같이 시작돼요.</p>
   </section>
 </div>
@@ -547,15 +578,22 @@ body.has-cta{padding-bottom:130px}
 <div class="page" id="p-rep" hidden>
   <section class="sec">
     <div class="calh"><button type="button" class="ib" id="rpp" aria-label="이전 달">‹</button><h2 id="rpt" style="margin:0"></h2><button type="button" class="ib" id="rpn" aria-label="다음 달">›</button></div>
-    <button type="button" class="tdb" id="tdb" aria-expanded="false"><span><b>오늘 기록</b><br><small id="tdbs" style="color:var(--mute)"></small></span><span class="v" id="tdbv"></span></button>
+    <button type="button" class="tdb" id="tdb" data-acc="today" aria-expanded="false"><span><b>오늘 기록</b><br><small id="tdbs"></small></span><span class="v" id="tdbv"></span></button>
     <div class="tdp" id="tdp" hidden></div>
-    <div class="vbig" style="margin-top:4px"><span>이번 달 들어 올린 총 무게 (볼륨)</span><b class="num" id="rvol"></b><small id="rvs"></small></div>
-    <div class="rgrid" id="rsum"></div>
-    <button type="button" class="ghost" id="rcopy" style="width:100%;margin-top:12px">리포트 복사해서 공유하기</button>
+    <button type="button" class="tdb" data-acc="vol" aria-expanded="false"><span><b>이번 달 총 무게 (볼륨)</b><br><small id="avs"></small></span><span class="v" id="avv"></span></button>
+    <div class="tdp" id="ac-vol" hidden>
+      <div class="vbig"><span>이번 달 들어 올린 총 무게 (볼륨)</span><b class="num" id="rvol"></b><small id="rvs"></small></div>
+      <div class="rgrid" id="rsum"></div>
+      <button type="button" class="ghost" id="rcopy" style="width:100%;margin-top:12px">리포트 복사해서 공유하기</button>
+    </div>
+    <button type="button" class="tdb" data-acc="part" aria-expanded="false"><span><b>부위별 볼륨</b><br><small id="aps"></small></span><span class="v" id="apv"></span></button>
+    <div class="tdp" id="ac-part" hidden><div id="rpart"></div></div>
+    <button type="button" class="tdb" data-acc="mach" aria-expanded="false"><span><b>기구별 기록</b><br><small id="ams"></small></span><span class="v" id="amv"></span></button>
+    <div class="tdp" id="ac-mach" hidden><div id="rmach"></div></div>
+    <button type="button" class="tdb" data-acc="ib" aria-expanded="false"><span><b>인바디 변화</b><br><small id="ais"></small></span><span class="v" id="aiv"></span></button>
+    <div class="tdp" id="ac-ib" hidden><div id="rib"></div></div>
+    <button type="button" class="tdb" data-acc="stat" aria-expanded="false"><span><b>통계</b><br><small>일·주·월·전체 그래프 · 기구별 최고 · 날짜별 기록 · 내보내기</small></span><span class="v" id="asv"></span></button>
   </section>
-  <section class="sec"><h2>부위별 볼륨<small>세부 부위까지 나눠서 보여 줘요</small></h2><div id="rpart"></div></section>
-  <section class="sec"><h2>기구별 기록<small>기구를 누르면 날짜별 세트가 펼쳐져요</small></h2><div id="rmach"></div></section>
-  <section class="sec"><h2>이번 달 인바디 변화</h2><div id="rib"></div></section>
 </div>
 
 <!-- 통계 -->
@@ -584,25 +622,29 @@ body.has-cta{padding-bottom:130px}
 <!-- 인바디 -->
 <div class="page" id="p-ib" hidden>
   <section class="sec">
-    <h2>인바디 결과 입력<small>결과지 숫자를 입력하면 지난번 기록과 바로 비교해 드려요.</small></h2>
-    <form id="ibf" autocomplete="off">
-      <div class="ibg" id="ibg"></div>
-      <button class="primary" type="submit">인바디 기록 저장</button>
-    </form>
-  </section>
-  <section class="sec">
-    <h2 id="cmph">지난번 대비 변화</h2>
-    <div class="seg" id="ibbase"></div>
-    <div id="ibcmp"></div>
-  </section>
-  <section class="sec">
-    <h2>항목별 추이</h2>
-    <div class="chips" id="ibm" style="margin-bottom:12px"></div>
-    <div class="fig"><svg id="ibc" role="img" aria-label="체성분 추이"></svg></div>
-  </section>
-  <section class="sec">
-    <h2>날짜별 인바디 기록<small>기록을 누르면 모든 항목과 그 직전 측정 대비 변화가 보여요.</small></h2>
-    <div id="ibt"></div>
+    <h2 style="margin-bottom:14px">인바디</h2>
+    <button type="button" class="tdb" data-iacc="form" aria-expanded="false"><span><b>인바디 결과 입력</b><br><small id="ifs">결과지 숫자를 입력하면 지난번과 바로 비교해요</small></span><span class="v">입력</span></button>
+    <div class="tdp" id="ia-form" hidden>
+      <form id="ibf" autocomplete="off">
+        <div class="ibg" id="ibg"></div>
+        <button class="primary" type="submit">인바디 기록 저장</button>
+      </form>
+    </div>
+    <button type="button" class="tdb" id="cmph" data-iacc="cmp" aria-expanded="false"><span><b>지난번 대비 변화</b><br><small id="ics"></small></span><span class="v" id="icv"></span></button>
+    <div class="tdp" id="ia-cmp" hidden>
+      <div class="seg" id="ibbase"></div>
+      <div id="ibcmp"></div>
+    </div>
+    <button type="button" class="tdb" data-iacc="trend" aria-expanded="false"><span><b>항목별 추이</b><br><small id="its"></small></span><span class="v" id="itv"></span></button>
+    <div class="tdp" id="ia-trend" hidden>
+      <div class="chips" id="ibm" style="margin-bottom:12px"></div>
+      <div class="fig"><svg id="ibc" role="img" aria-label="체성분 추이"></svg></div>
+    </div>
+    <button type="button" class="tdb" data-iacc="list" aria-expanded="false"><span><b>날짜별 인바디 기록</b><br><small id="ils"></small></span><span class="v" id="ilv"></span></button>
+    <div class="tdp" id="ia-list" hidden>
+      <p class="foot" style="margin:0 0 4px">기록을 누르면 모든 항목과 직전 측정 대비 변화가 보여요.</p>
+      <div id="ibt"></div>
+    </div>
   </section>
 </div>
 </div>
@@ -621,7 +663,7 @@ body.has-cta{padding-bottom:130px}
     <p class="hint" id="lgm" style="text-align:center"></p>
   </div>
 </div>
-<div id="attov" role="status" aria-live="polite"><div class="abox"><div class="aimg" id="aimg"></div><p><span class="an" id="aname"></span>오늘도 출석하셨네요 ❤️</p><small id="asub"></small></div></div>
+<div id="attov" role="status" aria-live="polite"><div class="abox"><div class="aimg" id="aimg"></div><div class="aheart" id="aheart" aria-hidden="true">❤️</div><p id="amsg"></p><small id="asub"></small><br><span class="lvl" id="alvl"></span></div></div>
 <div id="feed" role="dialog" aria-modal="true" aria-labelledby="feedt" hidden>
   <div class="fh"><div><b id="feedt">오운완 갤러리</b><small id="feedn"></small></div><button type="button" class="x" id="feedx" aria-label="갤러리 닫기">×</button></div>
   <div class="fl2" id="feedl"></div>
@@ -717,6 +759,7 @@ owCol={
     api('photoMonth',{ym}).then(r=>{if(!live)return;const ph=r.photos||{};cb({docs:Object.keys(ph).map(k=>({id:k,exists:true,data:()=>({img:ph[k]})}))})}).catch(e=>{if(err)err(e)});
     return()=>{live=false}}};return self}
 };
+const ghPics={list:()=>api('attThumbs').then(r=>r.thumbs||{}),get:id=>api('attGet',{id}).then(r=>r.img||''),put:(id,img,thumb)=>api('attPut',{id,img,thumb}),del:id=>api('attDel',{id})};
 function currentDocs(){
   const d={};for(const m of machines)d[m.id]={name:m.name,part:m.part,order:m.order??0,created:m.created||0,logs:m.logs||[]};
   d.inbody={records:ib};d.profile=profile;d.sessions=sess;d.attend=attend;d.owunidx={days:owIdx};if(attImg)d.attendimg={img:attImg};return d;
@@ -1022,6 +1065,11 @@ function liveDiff(){
 }
 function renderIB(){
   const R=[...ib].sort(byDT),last=R[R.length-1];
+  {const b0=baseRec(R,'prev'),v=b0?verdict(last,b0):null;
+   $('#ifs').textContent=last?'마지막 측정 '+fdl(last.d)+' · 숫자만 입력해요':'결과지 숫자를 입력하면 지난번과 바로 비교해요';
+   $('#icv').textContent=v?v[1]:'';$('#ics').textContent=v?v[2]:(R.length?'두 번째 기록부터 비교해요':'아직 기록 없음');
+   const f0=IBF.find(x=>x[0]===ibMetric);$('#its').textContent=f0[1]+' 그래프 · 항목을 골라 볼 수 있어요';$('#itv').textContent=last&&typeof last[ibMetric]==='number'?fmtV(last[ibMetric])+(f0[2]?f0[2]:''):'';
+   $('#ilv').textContent=R.length?R.length+'회':'';$('#ils').textContent=R.length?'처음 '+fd(R[0].d)+' · 최근 '+fd(last.d):'아직 기록 없음';}
   $('#ibbase').innerHTML=[['prev','지난번'],['4w','4주 전'],['first','처음']].map(([k,n])=>'<button type="button" data-base="'+k+'" aria-pressed="'+(k===ibBase)+'">'+n+' 대비</button>').join('');
   const b=baseRec(R,ibBase);
   if(!b){$('#ibcmp').innerHTML='<div class="empty">'+(R.length?'두 번째 기록부터 변화를 비교해 드려요. 다음 측정 때 사진을 올려 주세요.':'인바디 기록을 올리면 여기에 변화가 보여요.')+'</div>'}
@@ -1052,10 +1100,12 @@ $('#ibf').onsubmit=e=>{
   $('#ib_d').value=today();
   ibBase='prev';renderIB();
   const R2=[...ib].sort(byDT);toast(R2.length>1&&R2[R2.length-1]===rec?fd(rec.d)+' 저장됨 · 아래에서 지난번 대비 변화를 확인하세요':fd(rec.d)+' 인바디 기록 저장됨');
-  if(R2.length>1)setTimeout(()=>$('#cmph').scrollIntoView({behavior:'smooth',block:'start'}),300);
+  if(R2.length>1){ibAcc('cmp',true);setTimeout(()=>$('#cmph').scrollIntoView({behavior:'smooth',block:'start'}),300)}
 };
 $('#ibg').addEventListener('input',e=>{const i=e.target;if(i.id!=='ib_d'){let v=i.value.replace(/[^0-9.]/g,'');const k=v.indexOf('.');if(k>=0)v=v.slice(0,k+1)+v.slice(k+1).replace(/\./g,'');if(v!==i.value)i.value=v}liveDiff()});
 $('#ibbase').onclick=e=>{const b=e.target.closest('[data-base]');if(b){ibBase=b.dataset.base;renderIB()}};
+function ibAcc(k,force){const p=$('#ia-'+k),b=$('[data-iacc="'+k+'"]'),open=force==null?p.hidden:force;p.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open&&k==='trend')renderIB()}
+$('#p-ib').addEventListener('click',e=>{const b=e.target.closest('[data-iacc]');if(b)ibAcc(b.dataset.iacc)});
 $('#ibm').onclick=e=>{const b=e.target.closest('[data-k]');if(b){ibMetric=b.dataset.k;renderIB()}};
 $('#ibt').addEventListener('keydown',e=>{const r=e.target.closest('[data-ibo]');if(r&&(e.key==='Enter'||e.key===' ')&&e.target===r){e.preventDefault();r.click()}});
 $('#ibt').onclick=e=>{const b=e.target.closest('[data-ibd]');if(!b){const r=e.target.closest('[data-ibo]');if(r){ibOpen=ibOpen===r.dataset.ibo?null:r.dataset.ibo;renderIB()}return}const gone=ib.find(x=>x.id===b.dataset.ibd);if(!gone)return;
@@ -1070,7 +1120,8 @@ function renderAll(){
   if(!$('#p-ow').hidden)renderOw();
   renderIT();renderNow();
   if(!$('#p-ib').hidden)renderIB();
-  if(openId&&openId!=='__name'&&!openId.startsWith('ow:'))openDetail(openId,true);
+  if(openId&&openId!=='__name'&&openId!=='__att'&&!openId.startsWith('ow:'))openDetail(openId,true);
+  if(openId==='__att')renderAttMgr();
 }
 function toast(msg,undo){
   $('#tt').textContent=msg;undoFn=undo||null;$('#ta').hidden=!undo;
@@ -1136,7 +1187,9 @@ function renderToday2(){
   $('#tdp').innerHTML='<div class="sumc"><div><span>운동 시간</span><b class="num">'+(t.t?mins(t.t):'–')+'</b></div><div><span>총 무게</span><b class="num">'+(t.v?kgT(t.v)+'<small>kg</small>':'–')+'</b></div><div><span>세트</span><b class="num">'+(t.sets||0)+'<small>세트</small></b></div></div>'+
     (rows.length?'<div class="list">'+rows.map(({m,l})=>'<div class="row"><div class="t"><b><span class="pt">'+esc(tagOf(m,l))+'</span>'+esc(m.name)+'</b><span>'+kg(l.w)+'kg × '+(l.s||1)+'세트'+(l.r?' × '+l.r+'회':'')+'</span></div><div class="w"><span class="num">'+kgT(vol(l))+'kg</span></div></div>').join('')+'</div>':'<div class="empty">오늘은 아직 운동 기록이 없어요.</div>');
 }
-$('#tdb').onclick=()=>{const p=$('#tdp');p.hidden=!p.hidden;$('#tdb').setAttribute('aria-expanded',String(!p.hidden));renderToday2()};
+const ACC={today:'tdp',vol:'ac-vol',part:'ac-part',mach:'ac-mach',ib:'ac-ib',stat:'p-hist'};
+$('#p-rep').addEventListener('click',e=>{const b=e.target.closest('[data-acc]');if(!b)return;const k=b.dataset.acc,p=$('#'+ACC[k]),open=p.hidden;p.hidden=!open;b.setAttribute('aria-expanded',String(open));
+  if(k==='today')renderToday2();if(k==='stat'&&open){renderHist();setTimeout(()=>p.scrollIntoView({behavior:'smooth',block:'start'}),50)}});
 $('#move').onclick=e=>{const b=e.target.closest('[data-mv]');if(!b)return;sel.p=b.dataset.mv;sel.sub=null;renderSel()};
 $('#subs').onclick=e=>{const b=e.target.closest('[data-sub]');if(!b)return;const m=getM(sel.mid);if(!m)return;const p=sel.p||m.part,cur=sel.sub!=null?sel.sub:(p===m.part?(m.sub||''):'');sel.sub=cur===b.dataset.sub?'':b.dataset.sub;renderSel()};
 $('#w').addEventListener('input',()=>{const v=$('#w').value.replace(/[^0-9.]/g,'');if(v!==$('#w').value)$('#w').value=v;fb(false);summary()});
@@ -1207,37 +1260,132 @@ $('#cards').onclick=e=>{const b=e.target.closest('[data-open]');if(b)openDetail(
 const ATT_ART='<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fa5ff"/><stop offset="1" stop-color="#1b4fc4"/></linearGradient><radialGradient id="ah" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff9aa8"/><stop offset="1" stop-color="#f04452"/></radialGradient></defs><rect width="300" height="400" fill="url(#ag)"/><circle cx="150" cy="185" r="118" fill="#fff" opacity=".1"/><circle cx="150" cy="185" r="84" fill="#fff" opacity=".1"/><g transform="translate(150 190)"><rect x="-70" y="-7" width="140" height="14" rx="7" fill="#e8f3ff"/><rect x="-92" y="-38" width="26" height="76" rx="9" fill="#fff"/><rect x="-112" y="-26" width="18" height="52" rx="7" fill="#dbe9ff"/><rect x="66" y="-38" width="26" height="76" rx="9" fill="#fff"/><rect x="94" y="-26" width="18" height="52" rx="7" fill="#dbe9ff"/></g><path d="M150 128c-10-22-44-18-44 8 0 22 30 38 44 50 14-12 44-28 44-50 0-26-34-30-44-8z" fill="url(#ah)" transform="translate(0 -62) scale(1)"/><g fill="#fff" opacity=".85"><path d="M62 92l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M238 270l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M228 84l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g><text x="150" y="335" text-anchor="middle" font-family="-apple-system,Apple SD Gothic Neo,Noto Sans KR,sans-serif" font-size="30" font-weight="800" fill="#fff">출석 완료</text></svg>';
 const okAtt=u=>typeof u==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(u);
 function streakOf(idx){let n=0;const t=new Date();if(!idx[today()])t.setDate(t.getDate()-1);for(;;){const k=t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate());if(!idx[k])break;n++;t.setDate(t.getDate()-1)}return n}
+let picCache={},nextPick=null;
+const localPics={
+  _m(){try{return JSON.parse(localStorage.getItem('gymlog.attpics'))||{}}catch(e){return{}}},
+  _s(m){try{localStorage.setItem('gymlog.attpics',JSON.stringify(m))}catch(e){throw{message:'이 브라우저에는 사진을 더 저장할 수 없어요.'}}},
+  list(){const m=this._m(),o={};for(const k in m)o[k]=m[k].th;return Promise.resolve(o)},
+  get(id){return Promise.resolve((this._m()[id]||{}).img||'')},
+  put(id,img,th){const m=this._m();m[id]={img,th};this._s(m);return Promise.resolve()},
+  del(id){const m=this._m();delete m[id];this._s(m);return Promise.resolve()}
+};
+let pics=ghPics;
+function persistAtt(){
+  const cut=shift(today(),-130),h={};for(const [d,id] of Object.entries(attend.hist||{}))if(d>=cut)h[d]=id;attend.hist=h;
+  if(col){const ref=col.doc('attend'),body=JSON.parse(JSON.stringify(attend));enqueue('attend',()=>ref.set(body))}else{try{localStorage.setItem(LS6,JSON.stringify(attend))}catch(e){}}
+}
+/* 100일 동안 겹치지 않게: 최근 100일에 안 나온 사진 중 랜덤, 다 나왔으면 가장 오래전에 나온 사진 */
+function choosePic(){
+  const ids=attend.pics||[];if(!ids.length)return null;
+  const t=today(),h=attend.hist||{};if(h[t]&&ids.includes(h[t]))return h[t];
+  const from=shift(t,-99),last={};for(const [d,id] of Object.entries(h))if(d<t&&(!last[id]||d>last[id]))last[id]=d;
+  let cand=ids.filter(id=>!last[id]||last[id]<from);
+  if(!cand.length){const oldest=Math.min(...ids.map(id=>Date.parse(last[id]||'1970-01-01')));cand=ids.filter(id=>Date.parse(last[id]||'1970-01-01')===oldest)}
+  return cand[Math.floor(Math.random()*cand.length)];
+}
+function prefetch(id){if(id&&!picCache[id])picCache[id]=pics.get(id).catch(()=>'')}
 function renderAtt(){
   const done=!!attend.days[today()],st=streakOf(attend.days),mn=Object.keys(attend.days).filter(k=>k.startsWith(today().slice(0,7))).length;
   $('#att').classList.toggle('done',done);
   $('#attb').textContent=done?'오늘 출석 완료 ✓':'출석체크';
-  $('#atts').textContent=done?'연속 '+st+'일 · 이번 달 '+mn+'일 출석':(st?'연속 '+st+'일째 출석 중! 오늘도 눌러 주세요':'헬스장에 도착하면 눌러 주세요');
+  $('#atts').textContent=done?'연속 '+st+'일차 · 이번 달 '+mn+'일 출석':(st?'연속 '+st+'일째 출석 중! 오늘도 눌러 주세요':'헬스장에 도착하면 눌러 주세요');
+  $('#attimg').textContent='출석 사진 관리 ('+(attend.pics||[]).length+'/100)';
+  const want=done?(attend.hist||{})[today()]:(nextPick&&(attend.pics||[]).includes(nextPick)?nextPick:(nextPick=choosePic()));
+  prefetch(want);
 }
-function showAtt(){
-  const box=$('#aimg');
-  const has=okAtt(attImg);box.hidden=!has;box.innerHTML=has?'<img alt="출석 화면 사진" src="'+attImg+'">':'';$('#attov .abox').classList.toggle('txt',!has);
-  $('#aname').textContent=profile.name?profile.name+'님,':'';
-  const st=streakOf(attend.days);$('#asub').textContent=st>1?'연속 '+st+'일째 출석 🔥':'오늘도 화이팅!';
+/* 연속 출석이 길수록 더 다정하게 */
+function attMsg(n,name){
+  const nm=name?name+'님':'',nn=nm?nm+', ':'';
+  const H=['❤️','💕','💖','💗','💝','🧡','💛','💚','💙','💜'];
+  const hearts=k=>Array.from({length:k},(_,i)=>H[i%H.length]).join('');
+  const hk=Math.min(10,1+Math.floor(Math.log2(n+1)*1.4));
+  const yrs=n/365;
+  if(n>=365&&n%365===0)return{m:'🎂 '+(yrs===1?'1주년':yrs+'주년')+' 축하해요! '+nn+(yrs===1?'1년 동안':yrs+'년 동안')+' 매일 와 준 당신이 정말 사랑스러워요 '+hearts(10),s:'연속 '+n+'일차예요 · 오늘은 '+(yrs===1?'우리 1주년':yrs+'주년')+' 기념일',badge:'🎂 '+(yrs===1?'1주년':yrs+'주년')+' 기념',fx:80,big:true};
+  if(n===777)return{m:'🍀 트리플 럭키 세븐! '+nn+'777일이라니, 행운의 주인공이에요 '+hearts(10),s:'연속 777일차예요',badge:'🍀 777 트리플 럭키',fx:77,big:true};
+  if(n===77)return{m:'🍀 더블 럭키 세븐! '+nn+'77일간 운동한 게 정말 멋져요 '+hearts(7),s:'연속 77일차예요',badge:'🍀 더블 럭키 세븐',fx:60,big:true};
+  if(n===7)return{m:'🍀 럭키 세븐! '+nn+'일주일간 와 줘서 고마워요 '+hearts(3),s:'연속 7일차예요',badge:'🍀 럭키 세븐',fx:30,big:true};
+  if(n%100===0){const k=n/100;return{m:'💯 '+n+'일! '+nn+'진짜 멋있는 사람이네요. 이렇게 꾸준한 사람 처음 봐요 '+hearts(Math.min(10,6+k)),s:'연속 '+n+'일차예요 · '+(k===1?'100일 기념':k+'00일 기념'),badge:'💯 '+n+'일 기념',fx:70,big:true}}
+  if(n%10===0){
+    const T=['꾸준히 와 주세요'+(nm?', '+nm:'')+'! 계속 출석해 주세요','벌써 '+n+'일! '+nn+'갈수록 더 멋있어지고 있어요','오늘도 해냈어요! '+nn+'포기하지 않는 모습이 정말 멋져요','지칠 때도 있었을 텐데 '+n+'일째! '+nn+'오늘도 힘내요','이 정도면 습관이에요! '+nn+'몸도 마음도 점점 단단해지고 있어요',''+nn+n+'일 연속이라니, 매일매일 더 멋있어져요','오늘도 출석 고마워요! '+nn+'우리 다음 10일도 같이 가요','꾸준함이 재능이에요. '+nn+'진짜 대단해요','오늘의 '+nm+(nm?'도 ':'당신도 ')+'최고였어요! 힘내서 계속 가요'];
+    return{m:T[(n/10-1)%T.length]+' '+hearts(hk),s:'연속 '+n+'일차예요 · '+n+'일 달성',badge:'🔥 '+n+'일 달성',fx:Math.min(60,30+n/5),big:n>=30};
+  }
+  if(n<=1)return{m:'오늘도 출석하셨네요 '+hearts(1),s:'1일차예요',fx:10};
+  if(n<5)return{m:nn+'오늘도 와 주셨네요 '+hearts(2),s:'연속 '+n+'일차예요',fx:14};
+  if(n<10)return{m:(nm?nm+' ':'')+'벌써 '+n+'일째예요! 정말 멋져요 '+hearts(3),s:'연속 '+n+'일차예요 · 10일까지 '+(10-n)+'일!',fx:18};
+  if(n<20)return{m:nn+'오늘도 와 줘서 반가워요! 꾸준한 모습 최고예요 '+hearts(hk),s:'연속 '+n+'일차예요',fx:24};
+  if(n<30)return{m:(nm?nm+' ':'')+'없으면 헬스장이 허전해요 🥰 '+hearts(hk),s:'연속 '+n+'일차예요 · 한 달까지 '+(30-n)+'일!',fx:30};
+  if(n<50)return{m:'한 달 넘게 매일! '+(nm?nm+' ':'')+'진짜 최고예요 '+hearts(hk),s:'연속 '+n+'일차예요',fx:36};
+  if(n<100)return{m:(nm?nm+'은 ':'')+'이제 운동이 생활이네요. 너무 자랑스러워요 '+hearts(hk),s:'연속 '+n+'일차예요 · 100일까지 '+(100-n)+'일!',fx:44};
+  if(n<365)return{m:nn+'매일 와 줘서 고마워요. 오늘도 보고 싶었어요 '+hearts(hk),s:'연속 '+n+'일차예요 · 1주년까지 '+(365-n)+'일!',fx:52};
+  return{m:nn+n+'일 동안 함께해 줘서 정말 사랑해요 '+hearts(10),s:'연속 '+n+'일차예요 · 레전드',fx:60};
+}
+async function showAtt(){
+  const st=Math.max(1,streakOf(attend.days)),msg=attMsg(st,profile.name);
+  $('#amsg').textContent=msg.m;$('#asub').textContent=msg.s;
+  $('#alvl').textContent=msg.badge||'';$('#alvl').hidden=!msg.badge;
+  {const hs=Math.round(Math.min(150,34+Math.sqrt(st)*9)*(msg.big?1.25:1));$('#aheart').style.fontSize=hs+'px';$('#aheart').textContent=st>=365?'💖':st>=100?'💗':st>=30?'💕':'❤️';$('#attov').classList.toggle('big',!!msg.big)}
+  const id=(attend.hist||{})[today()],box=$('#aimg');
+  box.hidden=!id;box.innerHTML='';$('#attov .abox').classList.toggle('txt',!id);
   const ov=$('#attov');ov.classList.remove('out');ov.classList.add('on');
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const fx=$('#fx');for(let i=0;i<14;i++){const sp=document.createElement('span');sp.textContent=['❤️','💙','✨'][i%3];sp.style.left=(10+Math.random()*80)+'vw';sp.style.top='72vh';sp.style.setProperty('--dx',(Math.random()*80-40)+'px');sp.style.animationDelay=(Math.random()*.5)+'s';sp.style.zIndex=31;fx.appendChild(sp);setTimeout(()=>sp.remove(),2300)}}
-  clearTimeout(attT);attT=setTimeout(()=>{ov.classList.add('out');setTimeout(()=>ov.classList.remove('on','out'),300)},2000);
+  if(id){box.innerHTML='<div class="fmore" style="padding-top:45%">사진 불러오는 중…</div>';prefetch(id);picCache[id].then(src=>{if(okAtt(src)&&ov.classList.contains('on')){box.innerHTML='';const im=new Image();im.alt='출석 사진';im.src=src;box.appendChild(im)}else if(!okAtt(src)){box.hidden=true;$('#attov .abox').classList.add('txt')}})}
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const fx=$('#fx'),H=['❤️','💕','💖','💗','💝','💙','✨'];for(let i=0;i<msg.fx;i++){const sp=document.createElement('span');sp.textContent=H[i%(st>=10?H.length:3)];sp.style.left=(5+Math.random()*90)+'vw';sp.style.top=(65+Math.random()*15)+'vh';sp.style.setProperty('--dx',(Math.random()*100-50)+'px');sp.style.animationDelay=(Math.random()*.9)+'s';sp.style.fontSize=(20+Math.random()*Math.min(48,12+st/3))+'px';sp.style.zIndex=31;fx.appendChild(sp);setTimeout(()=>sp.remove(),2600)}}
+  clearTimeout(attT);attT=setTimeout(()=>{ov.classList.add('out');setTimeout(()=>ov.classList.remove('on','out'),300)},id?2600:2000);
 }
 $('#att').onclick=()=>{
   const t=today();
-  if(!attend.days[t]){attend={days:{...attend.days,[t]:Date.now()}};
-    if(col){const ref=col.doc('attend'),body=JSON.parse(JSON.stringify(attend));enqueue('attend',()=>ref.set(body))}else{try{localStorage.setItem(LS6,JSON.stringify(attend))}catch(e){}}
-    renderAtt();if(!$('#p-ow').hidden)renderOw(true)}
+  if(!attend.days[t]){
+    const id=nextPick&&(attend.pics||[]).includes(nextPick)?nextPick:choosePic();
+    attend=Object.assign({},attend,{days:{...attend.days,[t]:Date.now()},hist:Object.assign({},attend.hist||{},id?{[t]:id}:{})});
+    persistAtt();nextPick=null;renderAtt();if(!$('#p-ow').hidden)renderOw(true)}
   showAtt();
 };
 $('#attov').onclick=()=>{clearTimeout(attT);$('#attov').classList.remove('on','out')};
-$('#attimg').onclick=()=>$('#attf').click();
+/* 출석 사진 관리 (최대 100장) */
+let attThumbs={},attArm=null;
+async function migrateLegacy(){
+  if(!okAtt(attImg)||(attend.pics||[]).length)return;
+  try{const id=mkid('a'),th=await shrinkTo(attImg,240,30000);await pics.put(id,attImg,th);attend=Object.assign({},attend,{pics:[id]});persistAtt();
+    attImg='';if(col){const ref=col.doc('attendimg');enqueue('attendimg',()=>ref.delete())}else{try{localStorage.removeItem(LS7)}catch(e){}}}catch(e){}
+}
+function renderAttMgr(){
+  if(openId!=='__att')return;
+  const ids=attend.pics||[],tid=(attend.hist||{})[today()];
+  $('#acount').textContent=ids.length+' / 100장';
+  $('#agrid').innerHTML=ids.map(id=>'<div class="it'+(id===tid?' today':'')+'">'+(attThumbs[id]&&okAtt(attThumbs[id])?'<img alt="" src="'+attThumbs[id]+'">':'')+(id===tid?'<em>오늘</em>':'')+'<button type="button" class="rm'+(attArm===id?' arm':'')+'" data-arm="'+esc(id)+'" aria-label="사진 삭제">'+(attArm===id?'🗑':'×')+'</button></div>').join('')||'';
+  $('#aadd').style.display=ids.length>=100?'none':'';
+}
+async function openAttMgr(){
+  openId='__att';attArm=null;
+  $('#sheet').innerHTML='<div class="grab"></div><div class="sh"><h2 style="margin:0">출석 사진</h2><button class="x" id="cl" aria-label="닫기">×</button></div>'+
+    '<p style="color:var(--sub);margin:6px 0 0;font-size:14px">최대 100장까지 넣을 수 있어요. 출석할 때마다 한 장을 랜덤으로 보여 주고, <b style="color:var(--blueink)">100일 동안 같은 사진이 겹치지 않아요.</b> 사진이 100장보다 적으면 모든 사진을 한 번씩 보여 준 뒤 다시 돌아요.</p>'+
+    '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px"><b id="acount" class="num"></b><label class="primary owup" id="aadd" for="attf" style="width:auto;height:46px;padding:0 18px;font-size:15px">+ 사진 추가 (여러 장)</label></div>'+
+    '<div class="aload" id="aload"></div><div class="agrid" id="agrid"></div>';
+  $('#ov').classList.add('on');renderAttMgr();
+  await migrateLegacy();renderAttMgr();
+  $('#aload').textContent='사진 불러오는 중…';
+  try{attThumbs=await pics.list()}catch(e){}
+  if(openId==='__att'){$('#aload').textContent=(attend.pics||[]).length?'':'아직 사진이 없어요. 사진을 추가하면 출석 화면에 랜덤으로 나와요.';renderAttMgr()}
+}
+$('#attimg').onclick=openAttMgr;
 $('#attf').onchange=async e=>{
-  const f=e.target.files[0];e.target.value='';if(!f)return;
-  let img;try{img=await shrink(f)}catch(x){toast('이 사진은 열 수 없어요.');return}
-  attImg=img;
-  if(col){const ref=col.doc('attendimg'),body={img};enqueue('attendimg',()=>ref.set(body))}else{try{localStorage.setItem(LS7,img)}catch(x){toast('이 브라우저에는 사진을 저장할 수 없어요.')}}
-  toast('출석 화면 사진을 바꿨어요');showAtt();
+  const files=[...e.target.files];e.target.value='';if(!files.length)return;
+  const room=100-(attend.pics||[]).length;if(room<=0){toast('최대 100장까지 넣을 수 있어요.');return}
+  const take=files.slice(0,room);let ok=0;
+  for(let k=0;k<take.length;k++){
+    if(openId==='__att')$('#aload').textContent='사진 올리는 중… '+(k+1)+' / '+take.length;
+    try{const img=await shrinkTo(take[k],900,170000),th=await shrinkTo(img,240,30000),id=mkid('a');
+      await pics.put(id,img,th);attThumbs[id]=th;picCache[id]=Promise.resolve(img);
+      attend=Object.assign({},attend,{pics:[...(attend.pics||[]),id]});ok++;renderAttMgr()}catch(x){toast(errMsg(x))}
+  }
+  persistAtt();renderAtt();if(openId==='__att')$('#aload').textContent='';
+  toast(ok+'장 추가했어요'+(files.length>room?' (100장 초과분 '+(files.length-room)+'장 제외)':''));
 };
+$('#sheet').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-arm]');if(!b||openId!=='__att')return;const id=b.dataset.arm;
+  if(attArm!==id){attArm=id;renderAttMgr();setTimeout(()=>{if(attArm===id){attArm=null;renderAttMgr()}},3500);return}
+  attArm=null;attend=Object.assign({},attend,{pics:(attend.pics||[]).filter(x=>x!==id)});delete attThumbs[id];delete picCache[id];if(nextPick===id)nextPick=null;
+  persistAtt();renderAttMgr();renderAtt();try{await pics.del(id)}catch(x){}toast('사진을 뺐어요');
+});
 
 /* ---------- 인터벌 타이머 ---------- */
 let it={work:60,rest:60,rounds:5,phase:'idle',round:1,endAt:0,left:0,running:false},itT=null,actx=null,lastBeep=-1;
@@ -1300,6 +1448,7 @@ $('#igo').onclick=()=>{
 $('#ireset').onclick=()=>{it.running=false;clearInterval(itT);wakeOff();it.phase='idle';it.round=1;renderIT()};
 $('#iskip').onclick=()=>{if(it.phase==='idle'||it.phase==='done')return;const run=it.running;if(nextPhase()){it.left=durOf(it.phase);if(run)it.endAt=Date.now()+it.left}else clearInterval(itT);renderIT()};
 $('#iset').addEventListener('click',e=>{
+  const tb=e.target.closest('[data-tp]');if(tb){const k=tb.dataset.tp,open=$('#tp-'+k).hidden;['work','rest','n'].forEach(x=>{$('#tp-'+x).hidden=!(open&&x===k);$('[data-tp="'+x+'"]').setAttribute('aria-expanded',String(open&&x===k))});return}
   const a=e.target.closest('[data-adj]'),p=e.target.closest('[data-setwork],[data-setrest],[data-setrounds]');
   if(a){const [k,d]=a.dataset.adj.split(':');let v=it[k]+(+d);if(k==='rounds')v=Math.max(0,Math.min(99,v));else v=Math.max(k==='work'?0:5,Math.min(1800,v));it[k]=v}
   else if(p){for(const k of ['work','rest','rounds'])if(p.dataset['set'+k]!=null)it[k]=+p.dataset['set'+k]}
@@ -1337,6 +1486,15 @@ function renderOw(fromSnap){
   for(let d=1;d<=days;d++){const k=owMonth+'-'+pad(d),img=owPix[k],has=!!owIdx[k];
     h+='<button type="button" class="cd'+(k===t?' today':'')+(k>t?' fut':'')+(img?' ph':'')+'" data-day="'+k+'" '+(k>t?'disabled':'')+' aria-label="'+m+'월 '+d+'일'+(has?' 오운완':'')+'"><i>'+d+'</i>'+(img?'<img alt="" src="'+img+'">':(has||attend.days[k])?'<span class="dot"></span>':'')+'</button>'}
   $('#cal').innerHTML=h;
+}
+async function shrinkTo(src,max,limit){
+  const url=typeof src==='string'?src:URL.createObjectURL(src);
+  try{
+    const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+    let q=.8,out='';
+    for(let k=0;k<7;k++){const sc=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);if(out.length<limit)break;max*=.82;q=Math.max(.5,q-.07)}
+    return out;
+  }finally{if(typeof src!=='string')URL.revokeObjectURL(url)}
 }
 async function shrink(file){
   const url=URL.createObjectURL(file);
@@ -1463,12 +1621,14 @@ function renderRep(){
   $('#rpt').textContent=y+'년 '+mo+'월 리포트';
   $('#rpn').disabled=rMonth>=today().slice(0,7);
   $('#rvol').textContent=kgT(cur.v)+'kg';
+  $('#avv').textContent=kgT(cur.v)+'kg';$('#avs').textContent='운동 '+cur.days.size+'일 · '+cur.sets+'세트 · '+cur.reps.toLocaleString('ko-KR')+'개';
   $('#rvs').innerHTML=chg(cur.v,prev.v).replace('<small','<span').replace('</small>','</span>')||'';
   $('#rsum').innerHTML=[['운동한 날',cur.days.size+'일',chg(cur.days.size,prev.days.size)],['운동 시간',cur.t?mins(cur.t):'–',chg(cur.t,prev.t)],['총 세트',cur.sets+'세트',chg(cur.sets,prev.sets)],['총 개수',cur.reps.toLocaleString('ko-KR')+'개',chg(cur.reps,prev.reps)],['출석',cur.att+'일',''],['오운완',cur.ow+'일','']]
     .map(([a,b,c])=>'<div><span>'+a+'</span><b class="num">'+b+'</b>'+c+'</div>').join('');
   // 부위별
   const parts={};for(const {m,l} of cur.L){const p=partOf(m,l),sb=subOf(m,l)||'세부 미지정';(parts[p]=parts[p]||{v:0,s:0,subs:{}});parts[p].v+=vol(l);parts[p].s+=l.s||0;const q=parts[p].subs[sb]=parts[p].subs[sb]||{v:0,s:0};q.v+=vol(l);q.s+=l.s||0}
   const pk=Object.keys(parts).sort((a,b)=>parts[b].v-parts[a].v);
+  $('#apv').textContent=pk.length?pk[0]+' '+Math.round(parts[pk[0]].v/Math.max(1,cur.v)*100)+'%':'';$('#aps').textContent=pk.length?pk.length+'개 부위 · 세부 부위까지':'기록 없음';
   $('#rpart').innerHTML=pk.length?pk.map(p=>{const P=parts[p],sk=Object.keys(P.subs).sort((a,b)=>P.subs[b].v-P.subs[a].v),mx=Math.max(1,...sk.map(k=>P.subs[k].v));
     return '<div class="rp"><div class="h"><span>'+esc(p)+' <span style="color:var(--mute);font-weight:500;font-size:13px">'+Math.round(P.v/Math.max(1,cur.v)*100)+'%</span></span><span class="num">'+kgT(P.v)+'kg · '+P.s+'세트</span></div>'+
       sk.map(k=>'<div class="rs"><span>'+esc(k)+'</span><div class="vr" style="padding:0;display:block"><div class="tr"><div class="fl" style="width:'+(P.subs[k].v/mx*100).toFixed(1)+'%"></div></div></div><span class="vv num">'+kgT(P.subs[k].v)+'kg · '+P.subs[k].s+'세트</span></div>').join('')+'</div>'}).join('')
@@ -1476,12 +1636,14 @@ function renderRep(){
   // 기구별
   const ms={};for(const {m,l} of cur.L){const x=ms[m.id]=ms[m.id]||{m,days:new Set(),s:0,r:0,v:0,max:0,list:[]};x.days.add(l.d);x.s+=l.s||0;x.r+=(l.s||1)*(l.r||0);x.v+=vol(l);x.max=Math.max(x.max,l.w);x.list.push(l)}
   const mk=Object.values(ms).sort((a,b)=>b.v-a.v);
+  $('#amv').textContent=mk.length?mk.length+'개':'';$('#ams').textContent=mk.length?'가장 많이: '+mk[0].m.name+' · 누르면 날짜별 세트':'기록 없음';
   $('#rmach').innerHTML=mk.length?'<div class="list">'+mk.map(x=>{const open=rOpen===x.m.id;
     return '<div class="row rm" data-rx="'+esc(x.m.id)+'" role="button" tabindex="0" aria-expanded="'+open+'"><div class="t"><b><span class="pt">'+esc(tagOf(x.m))+'</span>'+esc(x.m.name)+'</b><span>'+x.days.size+'일 · '+x.s+'세트 · 총 '+x.r.toLocaleString('ko-KR')+'개 · 최고 '+kg(x.max)+'kg</span></div><div class="w"><span class="num">'+kgT(x.v)+'kg</span><small class="same-t">볼륨</small></div><span class="chev">▼</span></div>'+
       (open?'<div class="rlist">'+x.list.sort(byDT).map(l=>'<div><span>'+esc(fd(l.d))+(subOf(x.m,l)&&subOf(x.m,l)!==x.m.sub?' · '+esc(subOf(x.m,l)):'')+'</span><b class="num">'+kg(l.w)+'kg × '+(l.s||1)+'세트'+(l.r?' × '+l.r+'회':'')+'</b></div>').join('')+'</div>':'')}).join('')+'</div>'
     :'<div class="empty">이 달에는 기구 기록이 없어요.</div>';
   // 인바디
   const im=ibMonth(rMonth);
+  {const vv=im&&im.base?verdict(im.last,im.base):null;$('#aiv').textContent=vv?vv[1]:'';$('#ais').textContent=!im?'이 달 인바디 기록 없음':vv?vv[2]:'측정 1회 · 비교할 이전 기록 없음'}
   if(!im)$('#rib').innerHTML='<div class="empty">이 달에 입력한 인바디 기록이 없어요.</div>';
   else if(!im.base)$('#rib').innerHTML='<div class="foot">'+esc(fdl(im.last.d))+' 측정 1회 · 비교할 이전 기록이 없어요</div>'+IBF.filter(([k])=>typeof im.last[k]==='number').map(([k,n,u])=>'<div class="cr"><span class="k">'+esc(n)+'</span><span class="v num"><b>'+fmtV(im.last[k])+'</b>'+(u?' '+esc(u):'')+'</span><span></span></div>').join('');
   else{const v=verdict(im.last,im.base);$('#rib').innerHTML='<div class="verdict '+v[0]+'"><span class="e">'+v[1]+'</span><p><b>'+esc(v[2])+'</b>'+esc(v[3])+'</p></div><div class="foot" style="margin:10px 0 2px">이 달 측정 '+im.n+'회 · '+esc(fdl(im.base.d))+' → '+esc(fdl(im.last.d))+'</div>'+
@@ -1506,10 +1668,10 @@ const TABS=['rec','tm','ow','rep','ib'];
 let curTab='rec';
 function showTab(t){
   curTab=t;
-  TABS.forEach(x=>$('#p-'+x).hidden=x!==t);$('#p-hist').hidden=t!=='rep';
-  $$('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===(t==='tm'?'rec':t))));
+  TABS.forEach(x=>$('#p-'+x).hidden=x!==t);$('#p-hist').hidden=!(t==='rep'&&$('[data-acc=stat]').getAttribute('aria-expanded')==='true');
+  $$('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===t)));
   const on=t==='rec'&&!!getM(sel.mid)&&!$('#panRec').hidden;$('#cta').hidden=!on;document.body.classList.toggle('has-cta',on);
-  if(t==='rep'){renderRep();renderHist()}if(t==='tm')renderNow();if(t==='ib')renderIB();if(t==='ow')renderOw();renderIT();
+  if(t==='rep'){renderRep();if(!$('#p-hist').hidden)renderHist()}if(t==='tm')renderNow();if(t==='ib')renderIB();if(t==='ow')renderOw();renderIT();
   window.scrollTo(0,0);
 }
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;const t=b.dataset.tab;location.hash=t==='rec'?'':t;showTab(t)};

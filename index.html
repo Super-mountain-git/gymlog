@@ -334,7 +334,7 @@ body.has-cta{padding-bottom:130px}
 .agrid .rm.arm{background:var(--red)}
 .aload{min-height:28px;margin-top:8px;font-size:14px;color:var(--sub)}
 .abox .lvl[hidden]{display:none}
-.aheart{line-height:1;margin:14px 0 -4px;animation:beat 1s ease infinite;filter:drop-shadow(0 0 18px rgba(255,92,120,.55))}
+.aheart{line-height:1.15;margin:10px 0 14px;animation:beat 1s ease infinite;filter:drop-shadow(0 0 18px rgba(255,92,120,.55))}
 .abox:not(.txt) .aheart{display:none}
 #attov.big .abox p{color:#fff}
 @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
@@ -1313,15 +1313,15 @@ function attMsg(n,name){
   if(n<5)return{m:nn+'오늘도 와 주셨네요 '+hearts(2),s:'연속 '+n+'일차예요',fx:14};
   if(n<10)return{m:(nm?nm+' ':'')+'벌써 '+n+'일째예요! 정말 멋져요 '+hearts(3),s:'연속 '+n+'일차예요 · 10일까지 '+(10-n)+'일!',fx:18};
   if(n<20)return{m:nn+'오늘도 와 줘서 반가워요! 꾸준한 모습 최고예요 '+hearts(hk),s:'연속 '+n+'일차예요',fx:24};
-  if(n<30)return{m:(nm?nm+' ':'')+'없으면 헬스장이 허전해요 🥰 '+hearts(hk),s:'연속 '+n+'일차예요 · 한 달까지 '+(30-n)+'일!',fx:30};
+  if(n<30)return{m:(nm?nm+' ':'')+(nm?'없으면 헬스장이 허전해요 🥰 ':'오늘도 와 줘서 다행이에요, 없으면 헬스장이 허전해요 🥰 ')+hearts(hk),s:'연속 '+n+'일차예요 · 한 달까지 '+(30-n)+'일!',fx:30};
   if(n<50)return{m:'한 달 넘게 매일! '+(nm?nm+' ':'')+'진짜 최고예요 '+hearts(hk),s:'연속 '+n+'일차예요',fx:36};
-  if(n<100)return{m:(nm?nm+'은 ':'')+'이제 운동이 생활이네요. 너무 자랑스러워요 '+hearts(hk),s:'연속 '+n+'일차예요 · 100일까지 '+(100-n)+'일!',fx:44};
+  if(n<100)return{m:(nm?nm+'은 ':'')+'이제 운동이 생활이 됐네요. 너무 자랑스러워요 '+hearts(hk),s:'연속 '+n+'일차예요 · 100일까지 '+(100-n)+'일!',fx:44};
   if(n<365)return{m:nn+'매일 와 줘서 고마워요. 오늘도 보고 싶었어요 '+hearts(hk),s:'연속 '+n+'일차예요 · 1주년까지 '+(365-n)+'일!',fx:52};
   return{m:nn+n+'일 동안 함께해 줘서 정말 사랑해요 '+hearts(10),s:'연속 '+n+'일차예요 · 레전드',fx:60};
 }
 async function showAtt(){
-  const st=Math.max(1,streakOf(attend.days)),msg=attMsg(st,profile.name);
-  $('#amsg').textContent=msg.m;$('#asub').textContent=msg.s;
+  const st=Math.max(1,streakOf(attend.days)),msg=attMsg(st,'');
+  $('#amsg').innerHTML=(profile.name?'<span class="an">'+esc(profile.name)+'님,</span>':'')+esc(msg.m);$('#asub').textContent=msg.s;
   $('#alvl').textContent=msg.badge||'';$('#alvl').hidden=!msg.badge;
   {const hs=Math.round(Math.min(150,34+Math.sqrt(st)*9)*(msg.big?1.25:1));$('#aheart').style.fontSize=hs+'px';$('#aheart').textContent=st>=365?'💖':st>=100?'💗':st>=30?'💕':'❤️';$('#attov').classList.toggle('big',!!msg.big)}
   const id=(attend.hist||{})[today()],box=$('#aimg');

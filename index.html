@@ -1331,8 +1331,15 @@ async function showAtt(){
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const fx=$('#fx'),H=['❤️','💕','💖','💗','💝','💙','✨'];for(let i=0;i<msg.fx;i++){const sp=document.createElement('span');sp.textContent=H[i%(st>=10?H.length:3)];sp.style.left=(5+Math.random()*90)+'vw';sp.style.top=(65+Math.random()*15)+'vh';sp.style.setProperty('--dx',(Math.random()*100-50)+'px');sp.style.animationDelay=(Math.random()*.9)+'s';sp.style.fontSize=(20+Math.random()*Math.min(48,12+st/3))+'px';sp.style.zIndex=31;fx.appendChild(sp);setTimeout(()=>sp.remove(),2600)}}
   clearTimeout(attT);attT=setTimeout(()=>{ov.classList.add('out');setTimeout(()=>ov.classList.remove('on','out'),300)},id?2600:2000);
 }
+function ensureTodayPic(){
+  const t=today(),ids=attend.pics||[],h=attend.hist||{};
+  if(!attend.days[t]||!ids.length||(h[t]&&ids.includes(h[t])))return false;
+  const id=nextPick&&ids.includes(nextPick)?nextPick:choosePic();if(!id)return false;
+  attend=Object.assign({},attend,{hist:Object.assign({},h,{[t]:id})});nextPick=null;persistAtt();return true;
+}
 $('#att').onclick=()=>{
   const t=today();
+  if(attend.days[t])ensureTodayPic();
   if(!attend.days[t]){
     const id=nextPick&&(attend.pics||[]).includes(nextPick)?nextPick:choosePic();
     attend=Object.assign({},attend,{days:{...attend.days,[t]:Date.now()},hist:Object.assign({},attend.hist||{},id?{[t]:id}:{})});
@@ -1377,13 +1384,14 @@ $('#attf').onchange=async e=>{
       await pics.put(id,img,th);attThumbs[id]=th;picCache[id]=Promise.resolve(img);
       attend=Object.assign({},attend,{pics:[...(attend.pics||[]),id]});ok++;renderAttMgr()}catch(x){toast(errMsg(x))}
   }
-  persistAtt();renderAtt();if(openId==='__att')$('#aload').textContent='';
+  ensureTodayPic();persistAtt();renderAtt();renderAttMgr();if(openId==='__att')$('#aload').textContent='';
   toast(ok+'장 추가했어요'+(files.length>room?' (100장 초과분 '+(files.length-room)+'장 제외)':''));
 };
 $('#sheet').addEventListener('click',async e=>{
   const b=e.target.closest('[data-arm]');if(!b||openId!=='__att')return;const id=b.dataset.arm;
   if(attArm!==id){attArm=id;renderAttMgr();setTimeout(()=>{if(attArm===id){attArm=null;renderAttMgr()}},3500);return}
   attArm=null;attend=Object.assign({},attend,{pics:(attend.pics||[]).filter(x=>x!==id)});delete attThumbs[id];delete picCache[id];if(nextPick===id)nextPick=null;
+  if((attend.hist||{})[today()]===id){const h=Object.assign({},attend.hist);delete h[today()];attend.hist=h}ensureTodayPic();
   persistAtt();renderAttMgr();renderAtt();try{await pics.del(id)}catch(x){}toast('사진을 뺐어요');
 });
 

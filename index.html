@@ -37,9 +37,10 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92
 .logo svg{width:20px;height:20px;fill:currentColor;margin-right:5px;flex:none}
 @media (display-mode: standalone){.hd{padding-top:10px}header{padding-top:max(env(safe-area-inset-top),20px)}}
 .me{margin-left:auto;height:36px;padding:0 14px;border-radius:99px;border:0;background:var(--gray);color:var(--sub);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
-nav.tabs{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:0 20px;border-bottom:1px solid var(--gray2)}
-nav.tabs button{background:none;border:0;padding:12px 0 11px;font:inherit;font-size:16px;font-weight:600;color:var(--mute);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
-nav.tabs button[aria-pressed=true]{color:var(--blueink);border-color:var(--blue)}
+nav.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:8px 20px 12px;border-bottom:1px solid var(--gray2)}
+nav.tabs button{height:50px;border-radius:14px;border:1.5px solid var(--gray2);background:var(--gray);font:inherit;font-size:17px;font-weight:800;color:var(--sub);cursor:pointer;transition:transform .12s}
+nav.tabs button:active{transform:scale(.96)}
+nav.tabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--on);box-shadow:0 0 16px rgba(95,208,104,.3)}
 #note{font-size:12px;color:var(--mute);padding:6px 20px 0;min-height:0}
 #note:empty{display:none}
 .page[hidden]{display:none}
@@ -282,6 +283,42 @@ body.has-cta{padding-bottom:130px}
 .rlist div{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid var(--gray2)}
 .rlist div:last-child{border-bottom:0}
 .rlist span{color:var(--mute)}
+/* 홈 */
+.gogo{width:100%;margin-top:10px;min-height:68px;border-radius:18px;border:1.5px solid var(--blue);background:var(--bluesoft);color:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 18px;text-align:left}
+.gogo b{display:block;font-family:var(--disp);font-weight:800;font-synthesis:none;font-size:21px;color:var(--blueink)}
+.gogo small{font-size:13px;color:var(--sub)}
+.gogo i{font-style:normal;font-size:30px;color:var(--blueink)}
+.hsplit{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hs{min-height:78px;border-radius:18px;border:1.5px solid var(--gray2);background:var(--gray);text-align:left;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;gap:3px;transition:transform .12s}
+.hs:active{transform:scale(.97)}
+.hs b{font-size:17px;font-weight:800}
+.hs small{font-size:12px;color:var(--mute)}
+.hs[aria-expanded=true]{border-color:var(--blue);background:var(--bluesoft)}
+.hs[aria-expanded=true] b{color:var(--blueink)}
+.pan[hidden]{display:none}
+/* 타이머 상단 */
+.tmtop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.back{height:40px;padding:0 12px 0 8px;border-radius:12px;border:0;background:var(--gray);color:var(--sub);font-weight:700;font-size:15px}
+.nowx{border-radius:16px;background:var(--gray);padding:12px 14px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.nowx .t{flex:1}
+.nowx .t span{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.nowx .t b{font-size:17px}
+.nowx .t small{display:block;font-size:13px;color:var(--sub)}
+.nowx button{flex:none;height:42px;padding:0 14px;border-radius:12px;border:1.5px solid var(--blue);background:var(--bluesoft);color:var(--blueink);font-weight:700;font-size:14px}
+.chooser{border:1px solid var(--gray2);border-radius:16px;padding:12px;margin:-4px 0 14px}
+.chooser[hidden]{display:none}
+.chooser .parts{margin-bottom:10px}
+.chooser .tile{height:56px}
+.chooser .tile b{font-size:17px}
+.chooser .mlist .mb{min-height:58px}
+.torec{width:100%;margin-top:10px}
+/* 오늘 기록 (리포트) */
+.tdb{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px;border-radius:16px;border:1.5px solid var(--gray2);background:var(--gray);padding:0 16px;margin:4px 0 12px;text-align:left}
+.tdb b{font-size:17px;font-weight:800}
+.tdb span.v{color:var(--blueink);font-weight:800;white-space:nowrap}
+.tdb[aria-expanded=true]{border-color:var(--blue)}
+.tdp{margin:-4px 0 14px}
+.tdp[hidden]{display:none}
 /* 오운완 갤러리 */
 .owh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .galb{flex:none;display:flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:12px;border:1.5px solid var(--blue);background:var(--bluesoft);color:var(--blueink);font-weight:700;font-size:14px}
@@ -387,7 +424,7 @@ body.has-cta{padding-bottom:130px}
 <header>
   <div class="wrap">
     <div class="hd"><div class="logo" aria-label="짐로그"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="10.6" width="10" height="2.8" rx="1.2"/><rect x="4" y="6.5" width="3.4" height="11" rx="1.2"/><rect x="16.6" y="6.5" width="3.4" height="11" rx="1.2"/><rect x="1.6" y="8.6" width="2.6" height="6.8" rx="1"/><rect x="19.8" y="8.6" width="2.6" height="6.8" rx="1"/></svg>짐로그</div><button class="me" id="me" type="button">이름 설정</button></div>
-    <nav class="tabs" id="tabs"><button type="button" data-tab="rec" aria-pressed="true">기록</button><button type="button" data-tab="tm" aria-pressed="false">타이머</button><button type="button" data-tab="ow" aria-pressed="false">오운완</button><button type="button" data-tab="hist" aria-pressed="false">통계</button><button type="button" data-tab="rep" aria-pressed="false">리포트</button><button type="button" data-tab="ib" aria-pressed="false">인바디</button></nav>
+    <nav class="tabs" id="tabs"><button type="button" data-tab="rec" aria-pressed="true">홈</button><button type="button" data-tab="ow" aria-pressed="false">오운완</button><button type="button" data-tab="rep" aria-pressed="false">리포트</button><button type="button" data-tab="ib" aria-pressed="false">인바디</button></nav>
     <button type="button" class="mini" id="mini" hidden></button>
     <div id="note">불러오는 중…</div>
   </div>
@@ -401,12 +438,19 @@ body.has-cta{padding-bottom:130px}
     <div class="timer" id="timer"><div class="tl"><span>운동 시간</span><b class="num" id="tclock">00:00</b><small id="tsub">운동 시작을 누르거나, 첫 기록을 저장하면 자동으로 시작돼요</small></div><div class="tb" id="tbtn"></div></div>
     <button class="att" id="att" type="button"><b id="attb">출석체크</b><small id="atts">헬스장에 도착하면 눌러 주세요</small></button>
     <div class="attx"><button type="button" id="attimg">출석 화면 사진 바꾸기</button><input id="attf" type="file" accept="image/*" hidden></div>
+    <button type="button" class="gogo" id="gogo"><span><b>운동하러 가기</b><small id="gogos">타이머를 켜고 운동을 시작해요</small></span><i aria-hidden="true">›</i></button>
     <div id="askname" hidden>
       <div class="ask"><input id="nm0" placeholder="이름을 입력하세요 (기록에 같이 남아요)" maxlength="20" autocomplete="name"><button class="primary" id="nm0b" type="button" style="width:auto;padding:0 18px;height:52px;font-size:16px">저장</button></div>
     </div>
   </section>
 
   <section class="sec">
+    <div class="hsplit">
+      <button type="button" class="hs" id="hbRec" aria-expanded="false"><b>운동기구 설정</b><small>어떤 운동을 했나요? · 기록</small></button>
+      <button type="button" class="hs" id="hbMg" aria-expanded="false"><b>기구 관리</b><small>추가 · 이름 · 이동 · 삭제</small></button>
+    </div>
+  </section>
+  <section class="sec pan" id="panRec" hidden>
     <h2>어떤 운동을 했나요?</h2>
     <div class="parts" id="parts"></div>
 
@@ -442,6 +486,13 @@ body.has-cta{padding-bottom:130px}
     </div>
   </section>
 
+  <section class="sec pan" id="manage" hidden>
+    <h2>기구 관리<small>부위별 기구를 추가하고, 이름을 바꾸고, 다른 부위로 옮기거나 순서를 바꿀 수 있어요.</small></h2>
+    <div class="seg" id="mseg"></div>
+    <div id="mrows"></div>
+    <div class="addrow"><input id="nn" placeholder="새 기구 이름 (예: 랫풀다운)" maxlength="30"><button type="button" id="addb">추가</button></div>
+    <div class="chips" id="pre" style="margin-top:10px"></div>
+  </section>
   <section class="sec">
     <h2 id="th">오늘 한 운동</h2>
     <div class="sumc" id="tsum"></div>
@@ -449,24 +500,21 @@ body.has-cta{padding-bottom:130px}
     <div class="list" id="today"></div>
   </section>
 
-  <section class="sec" id="manage">
-    <h2>기구 관리<small>부위별 기구를 추가하고, 이름을 바꾸고, 다른 부위로 옮기거나 순서를 바꿀 수 있어요.</small></h2>
-    <div class="seg" id="mseg"></div>
-    <div id="mrows"></div>
-    <div class="addrow"><input id="nn" placeholder="새 기구 이름 (예: 랫풀다운)" maxlength="30"><button type="button" id="addb">추가</button></div>
-    <div class="chips" id="pre" style="margin-top:10px"></div>
-  </section>
 </div>
 
 <!-- 인터벌 타이머 -->
 <div class="page" id="p-tm" hidden>
   <section class="sec">
+    <div class="tmtop"><button type="button" class="back" id="tmback">‹ 홈으로</button><h2 style="margin:0">운동 타이머</h2><span style="width:72px"></span></div>
+    <div class="nowx"><div class="t"><span>지금 하는 운동</span><b id="nowb">운동을 골라 주세요</b><small id="nows"></small></div><button type="button" id="nowc" aria-expanded="false">운동 변경</button></div>
+    <div class="chooser" id="chooser" hidden><div class="parts" id="cparts"></div><div class="mlist" id="cmlist"></div></div>
     <div class="ring" id="ring">
       <svg viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="116" class="rt"/><circle cx="130" cy="130" r="116" class="rp" id="rp"/></svg>
       <div class="rc"><span id="iph">준비</span><b class="num" id="itime">01:00</b><small id="iround">5세트</small><em class="inext" id="inext"></em></div>
     </div>
     <div class="ictl"><button type="button" class="ghost" id="ireset">처음으로</button><button type="button" class="primary" id="igo">시작</button><button type="button" class="ghost" id="iskip">건너뛰기</button></div>
     <div class="iplan" id="iplan"></div>
+    <button type="button" class="ghost torec" id="torec" hidden>이 운동 무게·세트 기록하러 가기</button>
     <div class="foot" style="text-align:center;margin-top:6px" id="isess"></div>
   </section>
   <section class="sec" id="iset">
@@ -499,6 +547,8 @@ body.has-cta{padding-bottom:130px}
 <div class="page" id="p-rep" hidden>
   <section class="sec">
     <div class="calh"><button type="button" class="ib" id="rpp" aria-label="이전 달">‹</button><h2 id="rpt" style="margin:0"></h2><button type="button" class="ib" id="rpn" aria-label="다음 달">›</button></div>
+    <button type="button" class="tdb" id="tdb" aria-expanded="false"><span><b>오늘 기록</b><br><small id="tdbs" style="color:var(--mute)"></small></span><span class="v" id="tdbv"></span></button>
+    <div class="tdp" id="tdp" hidden></div>
     <div class="vbig" style="margin-top:4px"><span>이번 달 들어 올린 총 무게 (볼륨)</span><b class="num" id="rvol"></b><small id="rvs"></small></div>
     <div class="rgrid" id="rsum"></div>
     <button type="button" class="ghost" id="rcopy" style="width:100%;margin-top:12px">리포트 복사해서 공유하기</button>
@@ -511,7 +561,7 @@ body.has-cta{padding-bottom:130px}
 <!-- 통계 -->
 <div class="page" id="p-hist" hidden>
   <section class="sec">
-    <h2 id="hh">통계</h2>
+    <h2 id="hh">기간별 통계</h2>
     <div class="seg" id="vseg"></div>
     <div class="vbig"><span id="vlab"></span><b class="num" id="vbig"></b><small id="vsub"></small></div>
     <div id="vbars"></div>
@@ -736,7 +786,7 @@ function renderMachines(){
 }
 function renderSel(){
   const m=getM(sel.mid);
-  const on=!!m;
+  const on=!!m&&!$('#panRec').hidden&&!$('#p-rec').hidden;
   ['s3','s4','s5'].forEach(id=>$('#'+id).hidden=!on);
   $('#cta').hidden=!on;document.body.classList.toggle('has-cta',on);
   if(!m)return;
@@ -1018,7 +1068,7 @@ function renderAll(){
   if(!$('#p-hist').hidden)renderHist();
   if(!$('#p-rep').hidden)renderRep();
   if(!$('#p-ow').hidden)renderOw();
-  renderIT();
+  renderIT();renderNow();
   if(!$('#p-ib').hidden)renderIB();
   if(openId&&openId!=='__name'&&!openId.startsWith('ow:'))openDetail(openId,true);
 }
@@ -1038,14 +1088,55 @@ $('#parts').onclick=e=>{const b=e.target.closest('[data-part]');if(!b)return;
   if(!byPart(sel.part).length){mgPart=sel.part;renderManage();toast(sel.part+' 기구를 먼저 추가해 주세요.');go('manage');setTimeout(()=>$('#nn').focus({preventScroll:true}),300);return}
   go('s2')};
 $('#mlist').onclick=e=>{
-  const a=e.target.closest('[data-addto]');if(a){mgPart=a.dataset.addto;renderManage();go('manage');setTimeout(()=>$('#nn').focus({preventScroll:true}),300);return}
+  const a=e.target.closest('[data-addto]');if(a){mgPart=a.dataset.addto;renderManage();openPanel('mg');go('manage');setTimeout(()=>$('#nn').focus({preventScroll:true}),300);return}
   const b=e.target.closest('[data-mid]');if(!b)return;const m=getM(b.dataset.mid);if(!m)return;
-  sel.mid=m.id;sel.p=null;sel.sub=null;const s=stats(m);
-  $('#w').value=s.n?s.last.w:'';sel.s=s.n?s.last.s||null:null;sel.r=s.n?s.last.r||null:null;$('#ri').value='';
-  renderMachines();renderSel();
+  pickMachine(m);
   $('#s3').scrollIntoView({behavior:'smooth',block:'start'});
   $('#w').focus({preventScroll:true});$('#w').select();
 };
+function pickMachine(m){
+  sel.part=m.part;sel.mid=m.id;sel.p=null;sel.sub=null;const s=stats(m);
+  $('#w').value=s.n?s.last.w:'';sel.s=s.n?s.last.s||null:null;sel.r=s.n?s.last.r||null:null;$('#ri').value='';
+  renderParts();renderMachines();renderSel();renderNow();
+}
+function openPanel(w){
+  const r=w==='rec',g=w==='mg';
+  $('#panRec').hidden=!r;$('#manage').hidden=!g;
+  $('#hbRec').setAttribute('aria-expanded',String(r));$('#hbMg').setAttribute('aria-expanded',String(g));
+  renderSel();
+}
+$('#hbRec').onclick=()=>{const open=!$('#panRec').hidden;openPanel(open?'':'rec');if(!open)go('panRec')};
+$('#hbMg').onclick=()=>{const open=!$('#manage').hidden;openPanel(open?'':'mg');if(!open)go('manage')};
+$('#gogo').onclick=()=>{location.hash='tm';showTab('tm')};
+/* 타이머 화면: 지금 하는 운동 */
+function renderNow(){
+  const m=getM(sel.mid),p=m?(sel.p||m.part):sel.part;
+  if(m){const s=stats(m),sb=sel.sub!=null?sel.sub:(p===m.part?(m.sub||''):'');$('#nowb').textContent=p+(sb?' · '+sb:'')+' · '+m.name;$('#nows').textContent=s.n?'지난번 '+kg(s.last.w)+'kg'+(s.last.s?' × '+s.last.s+'세트':'')+(s.last.r?' × '+s.last.r+'회':'')+' · 최고 '+kg(s.pr.w)+'kg':'첫 기록이에요'}
+  else{$('#nowb').textContent=p?p+' 운동':'운동을 골라 주세요';$('#nows').textContent=p?'기구를 고르면 지난 기록이 보여요':'운동 변경을 눌러 부위와 기구를 골라요'}
+  $('#torec').hidden=!m;
+  $('#gogos').textContent=m?'지금: '+p+' · '+m.name:'타이머를 켜고 운동을 시작해요';
+  if($('#chooser').hidden)return;
+  const cp=p||sel.part;
+  $('#cparts').innerHTML=allParts().map(x=>'<button type="button" class="tile" data-cp="'+esc(x)+'" aria-pressed="'+(x===cp)+'"><b>'+esc(x)+'</b></button>').join('');
+  $('#cmlist').innerHTML=cp?(byPart(cp).map(x=>'<button type="button" class="mb" data-cm="'+esc(x.id)+'" aria-pressed="'+(x.id===sel.mid)+'"><b>'+esc(x.name)+'</b><span>'+esc(x.sub||cp)+'</span></button>').join('')||'<div class="empty" style="grid-column:1/-1">'+esc(cp)+' 기구가 없어요. 홈 › 기구 관리에서 추가해 주세요.</div>'):'';
+}
+$('#nowc').onclick=()=>{const c=$('#chooser');c.hidden=!c.hidden;$('#nowc').setAttribute('aria-expanded',String(!c.hidden));$('#nowc').textContent=c.hidden?'운동 변경':'닫기';renderNow()};
+$('#cparts').onclick=e=>{const b=e.target.closest('[data-cp]');if(!b)return;sel.part=b.dataset.cp;sel.mid=null;sel.p=null;sel.sub=null;renderParts();renderMachines();renderSel();renderNow()};
+$('#cmlist').onclick=e=>{const b=e.target.closest('[data-cm]');if(!b)return;const m=getM(b.dataset.cm);if(!m)return;pickMachine(m);$('#chooser').hidden=true;$('#nowc').textContent='운동 변경';$('#nowc').setAttribute('aria-expanded','false');renderNow();toast(m.name+'(으)로 바꿨어요')};
+$('#tmback').onclick=()=>{location.hash='';showTab('rec')};
+$('#torec').onclick=()=>{location.hash='';showTab('rec');openPanel('rec');setTimeout(()=>{go('s3');$('#w').focus({preventScroll:true})},80)};
+/* 리포트: 오늘 기록 */
+function renderToday2(){
+  const t=dayTotals(today()),rows=[];for(const m of machines)for(const l of (m.logs||[]))if(l.d===today())rows.push({m,l});
+  rows.sort((a,b)=>(a.l.t||0)-(b.l.t||0));
+  let reps=0;for(const {l} of rows)reps+=(l.s||1)*(l.r||0);
+  $('#tdbs').textContent=(t.t?mins(t.t)+' · ':'')+(t.sets?t.sets+'세트 · '+reps+'개':'아직 기록 없음');
+  $('#tdbv').textContent=t.v?kgT(t.v)+'kg':'';
+  if($('#tdp').hidden)return;
+  $('#tdp').innerHTML='<div class="sumc"><div><span>운동 시간</span><b class="num">'+(t.t?mins(t.t):'–')+'</b></div><div><span>총 무게</span><b class="num">'+(t.v?kgT(t.v)+'<small>kg</small>':'–')+'</b></div><div><span>세트</span><b class="num">'+(t.sets||0)+'<small>세트</small></b></div></div>'+
+    (rows.length?'<div class="list">'+rows.map(({m,l})=>'<div class="row"><div class="t"><b><span class="pt">'+esc(tagOf(m,l))+'</span>'+esc(m.name)+'</b><span>'+kg(l.w)+'kg × '+(l.s||1)+'세트'+(l.r?' × '+l.r+'회':'')+'</span></div><div class="w"><span class="num">'+kgT(vol(l))+'kg</span></div></div>').join('')+'</div>':'<div class="empty">오늘은 아직 운동 기록이 없어요.</div>');
+}
+$('#tdb').onclick=()=>{const p=$('#tdp');p.hidden=!p.hidden;$('#tdb').setAttribute('aria-expanded',String(!p.hidden));renderToday2()};
 $('#move').onclick=e=>{const b=e.target.closest('[data-mv]');if(!b)return;sel.p=b.dataset.mv;sel.sub=null;renderSel()};
 $('#subs').onclick=e=>{const b=e.target.closest('[data-sub]');if(!b)return;const m=getM(sel.mid);if(!m)return;const p=sel.p||m.part,cur=sel.sub!=null?sel.sub:(p===m.part?(m.sub||''):'');sel.sub=cur===b.dataset.sub?'':b.dataset.sub;renderSel()};
 $('#w').addEventListener('input',()=>{const v=$('#w').value.replace(/[^0-9.]/g,'');if(v!==$('#w').value)$('#w').value=v;fb(false);summary()});
@@ -1367,6 +1458,7 @@ function ibMonth(ym){
 }
 function renderRep(){
   if(!rMonth)rMonth=today().slice(0,7);
+  renderToday2();
   const [y,mo]=rMonth.split('-').map(Number),cur=monthData(rMonth),prev=monthData(monthAdd(rMonth,-1));
   $('#rpt').textContent=y+'년 '+mo+'월 리포트';
   $('#rpn').disabled=rMonth>=today().slice(0,7);
@@ -1410,20 +1502,20 @@ $('#rmach').addEventListener('keydown',e=>{const r=e.target.closest('[data-rx]')
 $('#rcopy').onclick=async()=>{try{await navigator.clipboard.writeText(repText());toast('리포트를 복사했어요. 카톡에 붙여넣어 보세요!')}catch(e){toast('복사하지 못했어요.')}};
 
 /* 탭 */
-const TABS=['rec','tm','ow','hist','rep','ib'];
+const TABS=['rec','tm','ow','rep','ib'];
 let curTab='rec';
 function showTab(t){
   curTab=t;
-  TABS.forEach(x=>$('#p-'+x).hidden=x!==t);
-  $$('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===t)));
-  const on=t==='rec'&&!!getM(sel.mid);$('#cta').hidden=!on;document.body.classList.toggle('has-cta',on);
-  if(t==='hist')renderHist();if(t==='rep')renderRep();if(t==='ib')renderIB();if(t==='ow')renderOw();renderIT();
+  TABS.forEach(x=>$('#p-'+x).hidden=x!==t);$('#p-hist').hidden=t!=='rep';
+  $$('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===(t==='tm'?'rec':t))));
+  const on=t==='rec'&&!!getM(sel.mid)&&!$('#panRec').hidden;$('#cta').hidden=!on;document.body.classList.toggle('has-cta',on);
+  if(t==='rep'){renderRep();renderHist()}if(t==='tm')renderNow();if(t==='ib')renderIB();if(t==='ow')renderOw();renderIT();
   window.scrollTo(0,0);
 }
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;const t=b.dataset.tab;location.hash=t==='rec'?'':t;showTab(t)};
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);showTab(TABS.includes(h)?h:'rec')});
+window.addEventListener('hashchange',()=>{let h=location.hash.slice(1);if(h==='hist')h='rep';showTab(TABS.includes(h)?h:'rec')});
 renderAll();
-{const h=location.hash.slice(1);if(TABS.includes(h)&&h!=='rec')showTab(h)}
+{let h=location.hash.slice(1);if(h==='hist')h='rep';if(TABS.includes(h)&&h!=='rec')showTab(h)}
 boot();
 }
 </script>

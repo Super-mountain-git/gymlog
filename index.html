@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>짐로그</title>
 <meta name="theme-color" content="#0a0a12">
@@ -1339,6 +1340,18 @@ function attLineToday(){
   if(o&&o.d===today()&&LINES.ATT[o.i])return LINES.ATT[o.i];
   const t=pickLine('ATT'),i=LINES.ATT.indexOf(t);try{localStorage.setItem('gymlog.attline',JSON.stringify({d:today(),i}))}catch(e){}return t;
 }
+const APP_VERSION='2026.12.04-1810';
+/* 새 버전이 올라오면 자동으로 새로고침 */
+async function checkUpdate(){
+  try{
+    const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+    const m=(await r.text()).match(/const APP_VERSION='([^']+)'/);if(!m||m[1]===APP_VERSION)return;
+    const k='gymlog.upd.'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+    toast('새 버전으로 바꾸는 중이에요…');setTimeout(()=>location.reload(),600);
+  }catch(e){}
+}
+setTimeout(checkUpdate,1500);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 /* ---------- 설정 (기기별) ---------- */
 let prefs={mode:'dark',pStart:true,pChange:true,pEnd:true};
 try{Object.assign(prefs,JSON.parse(localStorage.getItem('gymlog.prefs'))||{})}catch(e){}
@@ -1354,7 +1367,7 @@ function openSettings(){
     sw('pStart','운동 시작할 때','홈 운동 시간에서 운동 시작을 누르면')+
     sw('pChange','운동 바꿀 때','운동하기에서 운동을 고르거나 바꾸면')+
     sw('pEnd','운동 끝낼 때','운동 시간에서 종료를 누르면')+
-    '<p class="foot" style="margin-top:12px">끄면 사진 없이 짧은 알림만 떠요. 설정은 이 기기에 저장돼요.</p>';
+    '<p class="foot" style="margin-top:12px">끄면 사진 없이 짧은 알림만 떠요. 설정은 이 기기에 저장돼요.</p>'+'<p class="foot" style="margin-top:6px;text-align:center">버전 '+APP_VERSION+'</p>';
   $('#ov').classList.add('on');
 }
 $('#gear').onclick=openSettings;
